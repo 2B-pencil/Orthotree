@@ -472,7 +472,7 @@ namespace OrthoTree
           }
           else
           {
-            static_assert(false, "Unsupported geometry type!");
+            static_assert(detail::DEPENDENT_FALSE<EA>, "Unsupported geometry type!");
           }
           ORTHOTREE_UNREACHABLE();
         };
@@ -536,7 +536,7 @@ namespace OrthoTree
         }
         else
         {
-          static_assert(false, "Unsupported geometry type!");
+          static_assert(detail::DEPENDENT_FALSE<EA>, "Unsupported geometry type!");
         }
         ORTHOTREE_UNREACHABLE();
       };
@@ -669,7 +669,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false, "Unsupported geometry type for PlaneRelation!");
+        static_assert(detail::DEPENDENT_FALSE<EA>, "Unsupported geometry type for PlaneRelation!");
       }
       ORTHOTREE_UNREACHABLE();
     }
@@ -1105,7 +1105,7 @@ namespace OrthoTree
           }
           else
           {
-            static_assert(false, "Invalid logical operator");
+            static_assert(detail::DEPENDENT_FALSE<std::integral_constant<LogicalOperator, OP>>, "Invalid logical operator");
           }
         }
 
@@ -1161,7 +1161,7 @@ namespace OrthoTree
                 }
                 else
                 {
-                  static_assert(false, "Unsupported geometry type!");
+                  static_assert(detail::DEPENDENT_FALSE<EA>, "Unsupported geometry type!");
                   return false;
                 }
               },
@@ -1190,7 +1190,7 @@ namespace OrthoTree
             }
             else
             {
-              static_assert(false, "Invalid logical operator");
+              static_assert(detail::DEPENDENT_FALSE<std::integral_constant<LogicalOperator, OP>>, "Invalid logical operator");
             }
           }
 
@@ -1262,7 +1262,7 @@ namespace OrthoTree
         }
         else
         {
-          static_assert(false, "Unsupported geometry type for kNN!");
+          static_assert(detail::DEPENDENT_FALSE<EA>, "Unsupported geometry type for kNN!");
         }
 
         if (!(minDistance <= farthestEntityDistance))

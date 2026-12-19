@@ -18,6 +18,7 @@ Copyright (c) 2026 Attila Csikós
 
 #include ORTHOTREE_SERIALIZATION_MSGPACK_INCLUDE
 
+#include "../detail/common.h"
 #include "nvp.h"
 #include "stl.h"
 #include "traits.h"
@@ -128,7 +129,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false, "Type not serializable");
+        static_assert(detail::DEPENDENT_FALSE<T>, "Type not serializable");
       }
     }
   };

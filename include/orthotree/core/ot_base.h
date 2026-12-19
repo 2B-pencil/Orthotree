@@ -140,7 +140,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false);
+        static_assert(detail::DEPENDENT_FALSE<CONFIG>, "Unsupported NODE_GEOMETRY_STORAGE value!");
       }
     }
 

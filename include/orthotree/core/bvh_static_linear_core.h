@@ -3,6 +3,7 @@
 #include "../adapters/general.h"
 #include "../core/entity_adapter.h"
 #include "../detail/sequence_view.h"
+#include "../detail/zip_view.h"
 #include "types.h"
 
 #include <algorithm>
@@ -598,7 +599,9 @@ namespace OrthoTree
       m_entityStorage.resize(entityCount);
 
       ORTHOTREE_EXEC_POL_DEF(epb);
-      detail::zip_view buildDataAndStorageZip(buildData, m_entityStorage);
+      // `auto` instead of the spelled-out type: `detail::zip_view x(a, b);` is parsed as a function
+      // declaration (most vexing parse) and rejected.
+      auto buildDataAndStorageZip = detail::zip_view(buildData, m_entityStorage);
       std::transform(ORTHOTREE_EXEC_POL_ADD(epb) entities.begin(), entities.end(), buildDataAndStorageZip.begin(), [&](auto const& entity) {
         auto const entityID = EA::GetEntityID(entities, entity);
         auto const& geometry = EA::GetGeometry(entity);

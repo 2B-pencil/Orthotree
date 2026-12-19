@@ -118,6 +118,17 @@ SOFTWARE.
 
 namespace OrthoTree::detail
 {
+  // A value that depends on a template parameter and is always false.
+  //
+  // Used for the unreachable last branch of a type-dispatching `if constexpr`. Writing
+  // `static_assert(false, ...)` there is ill-formed with no diagnostic required, because the
+  // condition does not depend on a template parameter: MSVC accepts it, but GCC and Clang reject the
+  // enclosing template as soon as it is instantiated, even though the branch is discarded. Routing
+  // the assertion through a dependent type defers the diagnostic until the branch is genuinely
+  // instantiated, which matches the C++23 relaxation of plain `static_assert(false)`.
+  template<typename...>
+  inline constexpr bool DEPENDENT_FALSE = false;
+
   inline unsigned int GetParallelWorkerCount() noexcept
   {
 #ifdef __cpp_lib_execution

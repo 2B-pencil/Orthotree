@@ -520,7 +520,7 @@ namespace OrthoTree
       else if constexpr (CONFIG::NODE_GEOMETRY_STORAGE == NodeGeometryStorage::MBR)
         return nodeValue->second.GetGeometry().minPoint;
       else
-        static_assert(false, "Unsupported node geometry storage!");
+        static_assert(detail::DEPENDENT_FALSE<CONFIG>, "Unsupported node geometry storage!");
     }
 
     // Get Node size
@@ -532,7 +532,7 @@ namespace OrthoTree
       else if constexpr (CONFIG::NODE_GEOMETRY_STORAGE == NodeGeometryStorage::MBR)
         return nodeValue->second.GetGeometry().size;
       else
-        static_assert(false, "Unsupported node geometry storage!");
+        static_assert(detail::DEPENDENT_FALSE<CONFIG>, "Unsupported node geometry storage!");
     }
 
     // Get Child Node IDs
@@ -623,7 +623,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false, "Unsupported node geometry storage!");
+        static_assert(detail::DEPENDENT_FALSE<CONFIG>, "Unsupported node geometry storage!");
       }
     }
 
@@ -961,7 +961,7 @@ namespace OrthoTree
               }
               else
               {
-                static_assert(false, "EntityID cannot be determined for non-keyed entities in a non-contiguous container.");
+                static_assert(detail::DEPENDENT_FALSE<T>, "EntityID cannot be determined for non-keyed entities in a non-contiguous container.");
               }
             });
           }
@@ -1111,7 +1111,7 @@ namespace OrthoTree
         }
         else
         {
-          static_assert(false, "EntityID cannot be determined for non-keyed entities in a non-contiguous container.");
+          static_assert(detail::DEPENDENT_FALSE<T>, "EntityID cannot be determined for non-keyed entities in a non-contiguous container.");
         }
       });
 
@@ -1705,7 +1705,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false, "Unsupported geometry type!");
+        static_assert(detail::DEPENDENT_FALSE<EA>, "Unsupported geometry type!");
       }
     }
 
@@ -1885,7 +1885,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false);
+        static_assert(detail::DEPENDENT_FALSE<EA>);
       }
 
       constexpr bool IS_ELEMENT_DEPTH_SPECIFIC = (EA::GEOMETRY_TYPE != GeometryType::Point);
@@ -2267,7 +2267,7 @@ namespace OrthoTree
       }
       else if constexpr (CONFIG::NODE_GEOMETRY_STORAGE != NodeGeometryStorage::None)
       {
-        static_assert(false, "Unsupported NODE_GEOMETRY_STORAGE value!");
+        static_assert(detail::DEPENDENT_FALSE<CONFIG>, "Unsupported NODE_GEOMETRY_STORAGE value!");
       }
 
       Base::MoveTreeBox(moveF);
@@ -2415,7 +2415,7 @@ namespace OrthoTree
           }
           else
           {
-            static_assert(false, "Unsupported geometry type!");
+            static_assert(detail::DEPENDENT_FALSE<EA>, "Unsupported geometry type!");
           }
           ORTHOTREE_UNREACHABLE();
         });

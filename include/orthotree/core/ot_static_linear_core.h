@@ -237,7 +237,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false, "Unsupported node geometry storage!");
+        static_assert(detail::DEPENDENT_FALSE<CONFIG>, "Unsupported node geometry storage!");
       }
     }
 
@@ -253,7 +253,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false, "Unsupported node geometry storage!");
+        static_assert(detail::DEPENDENT_FALSE<CONFIG>, "Unsupported node geometry storage!");
       }
     }
 
@@ -270,7 +270,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false, "Unsupported node geometry storage!");
+        static_assert(detail::DEPENDENT_FALSE<CONFIG>, "Unsupported node geometry storage!");
       }
     }
 
@@ -385,7 +385,7 @@ namespace OrthoTree
       }
       else
       {
-        static_assert(false, "Unsupported node geometry storage!");
+        static_assert(detail::DEPENDENT_FALSE<CONFIG>, "Unsupported node geometry storage!");
       }
     }
 
